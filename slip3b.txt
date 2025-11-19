@@ -1,0 +1,75 @@
+https://www.tinkercad.com/things/hw6JPpgfo4Y-s3-vibration-sensor-arduino
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Slip 3b 
+Q2 Write a program to detects the vibration of an object with sensor using 
+Arduino. 
+// Pin definitions 
+const int UltrasonikTrig1 = 11; 
+const int UltrasonikEcho1 = 12; 
+const int Indikator = 10; 
+// Variables 
+long duration1; 
+long cm1; 
+void setup() { 
+Serial.begin(9600); 
+pinMode(UltrasonikTrig1, OUTPUT);   // Trigger pin for ultrasonic 
+pinMode(UltrasonikEcho1, INPUT);    // Echo pin for ultrasonic 
+pinMode(Indikator, OUTPUT);         
+} 
+void loop() { 
+// LED or indicator output 
+// Send pulse to ultrasonic sensor 
+digitalWrite(UltrasonikTrig1, LOW); 
+delayMicroseconds(2); 
+digitalWrite(UltrasonikTrig1, HIGH); 
+delayMicroseconds(10); 
+digitalWrite(UltrasonikTrig1, LOW); 
+// Read the echo return time 
+duration1 = pulseIn(UltrasonikEcho1, HIGH); 
+// Convert time to centimeters 
+cm1 = microsecondsKeCenti(duration1); 
+// Print distance value 
+Serial.print("Sensor 1: "); 
+Serial.print(cm1); 
+Serial.print(" cm  |  "); 
+// If distance is less than or equal to 100 cm 
+if (cm1 <= 100) { 
+digitalWrite(Indikator, HIGH);   // Object close → Indicator ON 
+} else { 
+digitalWrite(Indikator, LOW);    // Object far → Indicator OFF 
+Serial.print(" Safe"); 
+} 
+Serial.println(" |"); 
+delay(100); 
+} 
+// Convert microseconds to centimeters 
+long microsecondsKeCenti(long microseconds) { 
+return microseconds / 29 / 2; 
+} 
